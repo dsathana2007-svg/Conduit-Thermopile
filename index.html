@@ -69,4 +69,12 @@ const all=Q.map(q=>q[1]),set=boss?mix(Q).slice(0,5):Q,need=boss?4:7;let i=0,c=0,
 const[q,a]=set[i],opts=mix([a,...mix(all.filter(x=>x!=a)).slice(0,i<4?2:3)]);
 el.innerHTML=`<p>Match ${i+1} of ${set.length} · correct ${c}</p><h2>${q}</h2><div class="list"></div><p>${note}</p>`;
 opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{if(o==a){c++;good();note='✅ Correct'}else{bad();note='❌ The answer was: '+a}i++;show()};el.querySelector('.list').append(b)})})()}
+function pipes(el,boss,done){let round=0;const rounds=boss?1:2,D=[[1,0,-1],[2,1,0],[4,0,1],[8,-1,0]],rot=m=>(m<<1|m>>3)&15;
+function make(){const N=5+round,sy=R(N);let path;
+do{const seen=new Set();path=[];(function walk(x,y){seen.add(x+','+y);path.push([x,y]);if(x==N-1)return true;
+for(const[,dx,dy]of mix(D)){const a=x+dx,b=y+dy;if(a>=0&&a<N&&b>=0&&b<N&&!seen.has(a+','+b)&&walk(a,b))return true}path.pop();return false})(0,sy)}while(path.length<N+2);
+const ey=path.at(-1)[1],T=[...Array(N*N)].map(()=>({m:[5,10,3,6,12,9][R(6)],block:Math.random()<.18}));
+path.forEach(([x,y],i)=>{const side=p=>D.find(d=>p[0]-x==d[1]&&p[1]-y==d[2])[0],m=side(path[i-1]||[-1,y])|side(path[i+1]||[N,y]);T[y*N+x]={m,path:true}});
+T.forEach(t=>{for(let k=R(3)+1;k--;)t.m=rot(t.m)});mix(path).slice(0,round+2).forEach(([x,y])=>T[y*N+x].broken=true);
+function draw(){}make()}
 </script></body></html>
