@@ -86,4 +86,8 @@ if(!t.block)b.innerHTML=`<svg viewBox="-10 -10 20 20" stroke="${lit.has(k)?'#39d
 b.onclick=()=>{if(t.broken){t.broken=false;good(20)}else{t.m=rot(t.m);beep(440);if(t.path)G.hit++;else G.miss++}
 if(flow().ok){good(500);if(++round<rounds)make();else done()}else draw()};g.append(b)}mark(y==ey,'var(--cold)')}}
 draw()}make()}
+function balance(el,boss,done){const goal=boss?8:15,Z=[['Hot side',70],['Junction',50],['Cold side',30]].map(([n,t])=>({n,t,v:20+R(60),p:50}));let hold=0,clock=0,danger=0,sec=0;
+el.innerHTML=Z.map((z,i)=>`<p><span></span><div class="meter"><i></i><b></b></div><input type="range" min="0" max="100" value="50" aria-label="${z.n} power" data-i="${i}"></p>`).join('')+'<h2></h2>';
+el.querySelectorAll('input').forEach(s=>s.oninput=()=>Z[s.dataset.i].p=+s.value);
+}
 </script></body></html>
