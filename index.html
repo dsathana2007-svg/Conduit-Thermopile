@@ -57,4 +57,6 @@ const P=v=>{G.paused=v;$('#pause').hidden=!v};$('#pz').onclick=()=>P(true);$('#r
 n<5?[match,pipes,balance,repair][n-1]($('#stage'),false,()=>end(true)):boss();hud()}
 function boss(){const i=G.stage;$('#top').innerHTML=`<div class="core">${i*25}%</div><h2>System ${i+1} of 4: ${LV[i][0]}</h2><p>${LV[i][1].split('.')[0]}.</p>`;
 G.upd=null;[match,pipes,balance,repair][i]($('#stage'),true,()=>{if(++G.stage<4)boss();else end(true)})}
+const hud=()=>$('#hud').textContent=`⏱ ${Math.ceil(G.time)}s   Score ${G.score}`;
+setInterval(()=>{if(!G||G.paused||G.over)return;G.time-=.1;if(G.upd)G.upd(.1);if(!G||G.over)return;if(G.time<=0)end(false,'Time ran out.');else hud()},100);
 </script></body></html>
