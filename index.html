@@ -22,5 +22,8 @@ input[type=range]{width:100%;padding:0;accent-color:var(--cold)}
 .wire{height:6px;background:linear-gradient(90deg,var(--line) 70%,var(--cold)) 0/80px;animation:w 1s linear infinite}
 .core{width:110px;height:110px;margin:8px auto;border-radius:50%;border:8px double var(--cold);background:radial-gradient(var(--hot),transparent 70%);display:grid;place-items:center;animation:p 1s infinite alternate}
 .win .core{width:220px;height:220px;animation:s 2s linear infinite,p .4s infinite alternate;box-shadow:0 0 60px var(--cold)}
+#pause{position:fixed;inset:0;background:#071426f2;display:grid;place-content:center;gap:10px}#pause[hidden]{display:none}
+@keyframes p{to{filter:brightness(1.7)}}@keyframes w{to{background-position:80px}}@keyframes s{to{rotate:360deg}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><main id="app"></main>
 </body></html>
