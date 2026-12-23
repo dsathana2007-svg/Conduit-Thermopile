@@ -76,5 +76,8 @@ for(const[,dx,dy]of mix(D)){const a=x+dx,b=y+dy;if(a>=0&&a<N&&b>=0&&b<N&&!seen.h
 const ey=path.at(-1)[1],T=[...Array(N*N)].map(()=>({m:[5,10,3,6,12,9][R(6)],block:Math.random()<.18}));
 path.forEach(([x,y],i)=>{const side=p=>D.find(d=>p[0]-x==d[1]&&p[1]-y==d[2])[0],m=side(path[i-1]||[-1,y])|side(path[i+1]||[N,y]);T[y*N+x]={m,path:true}});
 T.forEach(t=>{for(let k=R(3)+1;k--;)t.m=rot(t.m)});mix(path).slice(0,round+2).forEach(([x,y])=>T[y*N+x].broken=true);
-function draw(){}make()}
+function flow(){const lit=new Set(),st=T[sy*N].m&8&&!T[sy*N].broken?[[0,sy]]:[];let ok=false;
+while(st.length){const[x,y]=st.pop(),k=y*N+x;if(lit.has(k))continue;lit.add(k);if(x==N-1&&y==ey&&T[k].m&2)ok=true;
+for(const[bit,dx,dy]of D){const a=x+dx,b=y+dy,t=T[b*N+a];if(T[k].m&bit&&a>=0&&a<N&&b>=0&&b<N&&!t.block&&!t.broken&&t.m&(bit>2?bit>>2:bit<<2))st.push([a,b])}}return{lit,ok}}
+function draw(){}}
 </script></body></html>
