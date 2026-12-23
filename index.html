@@ -33,4 +33,9 @@ try{Object.assign(S,JSON.parse(localStorage.ct||'{}'))}catch(e){}
 const save=()=>{try{localStorage.ct=JSON.stringify(S)}catch(e){}};
 function beep(f){if(S.mute)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.1)}catch(e){}}
 function good(p=100){G.hit++;G.score+=p;beep(720)}function bad(){G.miss++;G.score=Math.max(0,G.score-25);beep(180)}
+const LV=[['Energy match','Pick the part or material that fits each clue. Get at least 7 of 10.',90],
+['Conduit connector','Tap tiles to rotate them. Link the orange source on the left to the blue station on the right. Dashed tiles need one tap to mend first. Solve 2 grids.',120],
+['Thermal balancer','Move the sliders to keep all three zones inside their green bands for 15 seconds. Above 90° for 4 seconds melts the core.',90],
+['Power grid rescue','Tap faults to repair them: yellow takes 1 tap, orange 2, red 3. Each tap uses a repair cell, even a wasted one. Fix 12.',60],
+['Ultimate thermopile','Restart the reactor by clearing all four systems before the countdown ends.',210]];
 </script></body></html>
