@@ -55,4 +55,6 @@ function start(n){G={n,time:LV[n-1][2],score:0,hit:0,miss:0,paused:false,stage:0
 app.innerHTML=`<div class="bar"><span id="hud"></span><button id="pz">Pause</button></div><div id="top"></div><div id="stage"></div><div id="pause" hidden><h2>Paused</h2><button class="go" id="r">Resume</button><button id="rs">Restart level</button><button id="q">Quit to missions</button></div>`;
 const P=v=>{G.paused=v;$('#pause').hidden=!v};$('#pz').onclick=()=>P(true);$('#r').onclick=()=>P(false);$('#rs').onclick=()=>start(n);$('#q').onclick=menu;
 n<5?[match,pipes,balance,repair][n-1]($('#stage'),false,()=>end(true)):boss();hud()}
+function boss(){const i=G.stage;$('#top').innerHTML=`<div class="core">${i*25}%</div><h2>System ${i+1} of 4: ${LV[i][0]}</h2><p>${LV[i][1].split('.')[0]}.</p>`;
+G.upd=null;[match,pipes,balance,repair][i]($('#stage'),true,()=>{if(++G.stage<4)boss();else end(true)})}
 </script></body></html>
