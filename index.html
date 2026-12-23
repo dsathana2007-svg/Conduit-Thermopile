@@ -59,4 +59,8 @@ function boss(){const i=G.stage;$('#top').innerHTML=`<div class="core">${i*25}%<
 G.upd=null;[match,pipes,balance,repair][i]($('#stage'),true,()=>{if(++G.stage<4)boss();else end(true)})}
 const hud=()=>$('#hud').textContent=`⏱ ${Math.ceil(G.time)}s   Score ${G.score}`;
 setInterval(()=>{if(!G||G.paused||G.over)return;G.time-=.1;if(G.upd)G.upd(.1);if(!G||G.over)return;if(G.time<=0)end(false,'Time ran out.');else hud()},100);
+function end(win,why){if(G.over)return;G.over=true;const n=G.n,acc=Math.round(100*G.hit/Math.max(1,G.hit+G.miss)),bonus=win?Math.ceil(G.time)*10+acc*5:0,total=Math.round(G.score+bonus);
+if(win){S.done[n]=true;S.best[n]=Math.max(S.best[n]||0,total);S.board[n]=[...(S.board[n]||[]),{name:S.name,score:total,acc}].sort((a,b)=>b.score-a.score).slice(0,5);save();beep(880);setTimeout(()=>beep(1175),150)}else beep(120);
+app.innerHTML=`<div class="${win?'win':''}">${win&&n==5?'<div class="core">ONLINE</div>':''}<h1>${win?(n==5?'Reactor activated!':'Mission complete'):'Mission failed'}</h1><p>${win?'':why}</p><p>Score ${Math.round(G.score)} + bonus ${bonus} = <b>${total}</b><br>Accuracy ${acc}%</p><div class="bar"><button id="b">Missions</button><button id="a">Replay</button>${win&&n<5?'<button class="go" id="nx">Next level</button>':''}</div></div>`;
+$('#b').onclick=menu;$('#a').onclick=()=>start(n);if($('#nx'))$('#nx').onclick=()=>brief(n+1)}
 </script></body></html>
