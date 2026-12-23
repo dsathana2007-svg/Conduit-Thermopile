@@ -38,4 +38,7 @@ const LV=[['Energy match','Pick the part or material that fits each clue. Get at
 ['Thermal balancer','Move the sliders to keep all three zones inside their green bands for 15 seconds. Above 90° for 4 seconds melts the core.',90],
 ['Power grid rescue','Tap faults to repair them: yellow takes 1 tap, orange 2, red 3. Each tap uses a repair cell, even a wasted one. Fix 12.',60],
 ['Ultimate thermopile','Restart the reactor by clearing all four systems before the countdown ends.',210]];
+function home(){G=null;app.innerHTML=`<div class="core">⚡</div><h1>Conduit Thermopile</h1><p>The energy network has collapsed. As a Thermopile Engineer, complete five missions to restore it.</p>
+<p><label>Nickname<br><input id="n" maxlength="16"></label></p><button class="go" id="play">Play now</button>`;
+$('#n').value=S.name;$('#play').onclick=()=>{S.name=$('#n').value.trim()||'Engineer';save();menu()}}
 </script></body></html>
