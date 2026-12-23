@@ -63,4 +63,10 @@ function end(win,why){if(G.over)return;G.over=true;const n=G.n,acc=Math.round(10
 if(win){S.done[n]=true;S.best[n]=Math.max(S.best[n]||0,total);S.board[n]=[...(S.board[n]||[]),{name:S.name,score:total,acc}].sort((a,b)=>b.score-a.score).slice(0,5);save();beep(880);setTimeout(()=>beep(1175),150)}else beep(120);
 app.innerHTML=`<div class="${win?'win':''}">${win&&n==5?'<div class="core">ONLINE</div>':''}<h1>${win?(n==5?'Reactor activated!':'Mission complete'):'Mission failed'}</h1><p>${win?'':why}</p><p>Score ${Math.round(G.score)} + bonus ${bonus} = <b>${total}</b><br>Accuracy ${acc}%</p><div class="bar"><button id="b">Missions</button><button id="a">Replay</button>${win&&n<5?'<button class="go" id="nx">Next level</button>':''}</div></div>`;
 $('#b').onclick=menu;$('#a').onclick=()=>start(n);if($('#nx'))$('#nx').onclick=()=>brief(n+1)}
+function match(el,boss,done){const Q=[['Body heat, about 37 °C','Bismuth telluride'],['Side of the module facing the flame','Hot junction'],['Removes waste heat from the cold side','Heat sink'],['Leg where electrons carry charge','n-type leg'],['Leg where holes carry charge','p-type leg'],['Joins p and n legs electrically','Copper strip'],['Passes heat but blocks current','Ceramic plate'],['Vehicle exhaust, about 450 °C','Lead telluride'],['Space probe heat source, about 1000 °C','Silicon germanium'],['Turns a temperature difference into voltage','Seebeck effect']];
+const all=Q.map(q=>q[1]),set=boss?mix(Q).slice(0,5):Q,need=boss?4:7;let i=0,c=0,note='';
+(function show(){if(i==set.length){if(c>=need)done();else end(false,`You matched ${c}; you need ${need}.`);return}
+const[q,a]=set[i],opts=mix([a,...mix(all.filter(x=>x!=a)).slice(0,i<4?2:3)]);
+el.innerHTML=`<p>Match ${i+1} of ${set.length} · correct ${c}</p><h2>${q}</h2><div class="list"></div><p>${note}</p>`;
+opts.forEach(o=>{const b=document.createElement('button');b.textContent=o;b.onclick=()=>{if(o==a){c++;good();note='✅ Correct'}else{bad();note='❌ The answer was: '+a}i++;show()};el.querySelector('.list').append(b)})})()}
 </script></body></html>
