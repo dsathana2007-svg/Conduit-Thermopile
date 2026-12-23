@@ -97,4 +97,11 @@ const bar=el.querySelectorAll('.meter')[i];bar.firstChild.style.cssText=`width:$
 hold=all?hold+dt:0;danger=hot?danger+dt:Math.max(0,danger-dt);sec+=dt;if(sec>=1){sec=0;if(all)good(40);else G.miss++}
 el.querySelector('h2').textContent=danger?`⚠️ Overheating ${danger.toFixed(1)} / 4s`:`Stable ${hold.toFixed(1)} / ${goal}s`;
 if(danger>=4)end(false,'The core overheated.');else if(hold>=goal-.01){G.upd=null;good(500);done()}}}
+function repair(el,boss,done){const need=boss?8:12,H=Array(25).fill(0);let fixed=0,cells=need*2+8,wait=0,made=0;
+el.innerHTML='<p></p><progress max="'+need+'" value="0" style="width:100%"></progress><div class="wire"></div><div class="grid" style="grid-template-columns:repeat(5,1fr)"></div><div class="wire"></div>';
+const g=el.querySelector('.grid'),info=()=>{el.querySelector('p').textContent=`Repaired ${fixed}/${need} · repair cells ${cells}`;el.querySelector('progress').value=fixed};
+const paint=i=>{const b=g.children[i];b.className='tile f'+H[i];b.textContent=['⚡','🔧 1','🔥 2','⚠️ 3'][H[i]]};
+H.forEach((_,i)=>{const b=document.createElement('button');g.append(b);paint(i);b.onclick=()=>{cells--;if(H[i]){H[i]--;good(30);if(!H[i])fixed++;paint(i)}else bad();info();
+if(fixed>=need){G.upd=null;done()}else if(cells<=0)end(false,'You ran out of repair cells.')}});info();
+}
 </script></body></html>
