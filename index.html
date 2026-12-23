@@ -89,5 +89,12 @@ draw()}make()}
 function balance(el,boss,done){const goal=boss?8:15,Z=[['Hot side',70],['Junction',50],['Cold side',30]].map(([n,t])=>({n,t,v:20+R(60),p:50}));let hold=0,clock=0,danger=0,sec=0;
 el.innerHTML=Z.map((z,i)=>`<p><span></span><div class="meter"><i></i><b></b></div><input type="range" min="0" max="100" value="50" aria-label="${z.n} power" data-i="${i}"></p>`).join('')+'<h2></h2>';
 el.querySelectorAll('input').forEach(s=>s.oninput=()=>Z[s.dataset.i].p=+s.value);
-}
+G.upd=dt=>{clock+=dt;const hard=Math.min(1,clock/45),band=10-3*hard;let all=true,hot=false;
+Z.forEach((z,i)=>{const drift=(5+7*hard)*Math.sin(clock*(.25+i*.08)+i*2);z.v+=(z.p+drift-z.v)*dt*.9;z.v=Math.max(0,Math.min(100,z.v));
+const ok=Math.abs(z.v-z.t)<=band,row=el.children[i];all=all&&ok;hot=hot||z.v>90;
+row.querySelector('span').textContent=`${z.n}: ${Math.round(z.v)}° (target ${z.t}°) ${ok?'✅':z.v>z.t?'🔥 too hot':'❄️ too cold'}`;
+const bar=el.querySelectorAll('.meter')[i];bar.firstChild.style.cssText=`width:${z.v}%;background:${z.v>z.t?'var(--hot)':'var(--cold)'}`;bar.lastChild.style.cssText=`left:${z.t-band}%;width:${band*2}%`});
+hold=all?hold+dt:0;danger=hot?danger+dt:Math.max(0,danger-dt);sec+=dt;if(sec>=1){sec=0;if(all)good(40);else G.miss++}
+el.querySelector('h2').textContent=danger?`⚠️ Overheating ${danger.toFixed(1)} / 4s`:`Stable ${hold.toFixed(1)} / ${goal}s`;
+if(danger>=4)end(false,'The core overheated.');else if(hold>=goal-.01){G.upd=null;good(500);done()}}}
 </script></body></html>
