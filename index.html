@@ -41,4 +41,10 @@ const LV=[['Energy match','Pick the part or material that fits each clue. Get at
 function home(){G=null;app.innerHTML=`<div class="core">⚡</div><h1>Conduit Thermopile</h1><p>The energy network has collapsed. As a Thermopile Engineer, complete five missions to restore it.</p>
 <p><label>Nickname<br><input id="n" maxlength="16"></label></p><button class="go" id="play">Play now</button>`;
 $('#n').value=S.name;$('#play').onclick=()=>{S.name=$('#n').value.trim()||'Engineer';save();menu()}}
+function menu(){G=null;const total=Object.values(S.best).reduce((a,b)=>a+b,0);
+app.innerHTML=`<div class="bar"><h2>Missions</h2><button id="m"></button></div><p id="who"></p><div class="wire"></div><div class="list"></div><p>Total best score: <b>${total}</b>${S.done[5]?' 🏆 Network restored':''}</p><button id="h">Change nickname</button>`;
+$('#who').textContent='Engineer: '+S.name;
+LV.forEach((l,i)=>{const n=i+1,b=document.createElement('button');b.disabled=i>0&&!S.done[i];
+b.textContent=`${b.disabled?'🔒':S.done[n]?'✅':'▶'} Level ${n}: ${l[0]}${S.best[n]?' · best '+S.best[n]:''}`;b.onclick=()=>brief(n);$('.list').append(b)});
+const m=$('#m'),lab=()=>m.textContent=S.mute?'Sound off':'Sound on';lab();m.onclick=()=>{S.mute=!S.mute;save();lab()};$('#h').onclick=home}
 </script></body></html>
