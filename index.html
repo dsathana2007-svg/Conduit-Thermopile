@@ -79,5 +79,11 @@ T.forEach(t=>{for(let k=R(3)+1;k--;)t.m=rot(t.m)});mix(path).slice(0,round+2).fo
 function flow(){const lit=new Set(),st=T[sy*N].m&8&&!T[sy*N].broken?[[0,sy]]:[];let ok=false;
 while(st.length){const[x,y]=st.pop(),k=y*N+x;if(lit.has(k))continue;lit.add(k);if(x==N-1&&y==ey&&T[k].m&2)ok=true;
 for(const[bit,dx,dy]of D){const a=x+dx,b=y+dy,t=T[b*N+a];if(T[k].m&bit&&a>=0&&a<N&&b>=0&&b<N&&!t.block&&!t.broken&&t.m&(bit>2?bit>>2:bit<<2))st.push([a,b])}}return{lit,ok}}
-function draw(){}}
+function draw(){const{lit,ok}=flow();el.innerHTML=`<p>Grid ${round+1} of ${rounds}. Source: row ${sy+1} (left). Station: row ${ey+1} (right).</p><div class="grid" style="grid-template-columns:14px repeat(${N},1fr) 14px"></div>`;const g=el.querySelector('.grid');
+for(let y=0;y<N;y++){const mark=(show,c)=>{const s=document.createElement('div');if(show)s.style.background=c;g.append(s)};mark(y==sy,'var(--hot)');
+for(let x=0;x<N;x++){const k=y*N+x,t=T[k],b=document.createElement('button');b.className='tile'+(t.block?' block':t.broken?' broken':'');b.disabled=t.block;b.ariaLabel=`Row ${y+1} column ${x+1}${t.broken?', broken':''}`;
+if(!t.block)b.innerHTML=`<svg viewBox="-10 -10 20 20" stroke="${lit.has(k)?'#39d5ff':'#7890ad'}" stroke-width="5">${D.filter(d=>t.m&d[0]).map(d=>`<path d="M0 0L${d[1]*10} ${d[2]*10}"/>`).join('')}<circle r="1"/></svg>`;
+b.onclick=()=>{if(t.broken){t.broken=false;good(20)}else{t.m=rot(t.m);beep(440);if(t.path)G.hit++;else G.miss++}
+if(flow().ok){good(500);if(++round<rounds)make();else done()}else draw()};g.append(b)}mark(y==ey,'var(--cold)')}}
+draw()}make()}
 </script></body></html>
