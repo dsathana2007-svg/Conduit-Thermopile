@@ -25,8 +25,7 @@ input[type=range]{width:100%;padding:0;accent-color:var(--cold)}
 #pause{position:fixed;inset:0;background:#071426f2;display:grid;place-content:center;gap:10px}#pause[hidden]{display:none}
 @keyframes p{to{filter:brightness(1.7)}}@keyframes w{to{background-position:80px}}@keyframes s{to{rotate:360deg}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-</style></head><body><main id="app"></main>
-<script>
+</style></head><body><main id="app"></main><script>
 const $=s=>document.querySelector(s),app=$('#app'),R=n=>Math.random()*n|0,mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
 let S={name:'',done:{},best:{},board:{},mute:false},G=null,AC;
 try{Object.assign(S,JSON.parse(localStorage.ct||'{}'))}catch(e){}
@@ -103,5 +102,7 @@ const g=el.querySelector('.grid'),info=()=>{el.querySelector('p').textContent=`R
 const paint=i=>{const b=g.children[i];b.className='tile f'+H[i];b.textContent=['⚡','🔧 1','🔥 2','⚠️ 3'][H[i]]};
 H.forEach((_,i)=>{const b=document.createElement('button');g.append(b);paint(i);b.onclick=()=>{cells--;if(H[i]){H[i]--;good(30);if(!H[i])fixed++;paint(i)}else bad();info();
 if(fixed>=need){G.upd=null;done()}else if(cells<=0)end(false,'You ran out of repair cells.')}});info();
-}
+G.upd=dt=>{wait-=dt;const live=H.filter(x=>x).length;if(wait>0||made>=need||live>=6)return;const free=H.map((v,i)=>v?-1:i).filter(i=>i>=0),i=free[R(free.length)];
+const max=made<4?1:made<8?2:3;H[i]=1+R(max);made++;paint(i);wait=Math.max(.7,2-made*.12)}}
+home();
 </script></body></html>
