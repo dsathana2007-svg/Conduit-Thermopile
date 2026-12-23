@@ -47,4 +47,8 @@ $('#who').textContent='Engineer: '+S.name;
 LV.forEach((l,i)=>{const n=i+1,b=document.createElement('button');b.disabled=i>0&&!S.done[i];
 b.textContent=`${b.disabled?'🔒':S.done[n]?'✅':'▶'} Level ${n}: ${l[0]}${S.best[n]?' · best '+S.best[n]:''}`;b.onclick=()=>brief(n);$('.list').append(b)});
 const m=$('#m'),lab=()=>m.textContent=S.mute?'Sound off':'Sound on';lab();m.onclick=()=>{S.mute=!S.mute;save();lab()};$('#h').onclick=home}
+function brief(n){const l=LV[n-1];app.innerHTML=`<h2>Level ${n}: ${l[0]}</h2><p>${l[1]}</p><p>Time limit: ${l[2]} seconds</p><div class="bar"><button id="b">Back</button><button class="go" id="s">Start level</button></div><h2>Leaderboard on this device</h2><ol></ol>`;
+(S.board[n]||[]).forEach(r=>{const li=document.createElement('li');li.textContent=`${r.name}: ${r.score} (${r.acc}%)`;$('ol').append(li)});
+if(!S.board[n])$('ol').outerHTML='<p>No scores yet. Finish the level to set the first one.</p>';
+$('#b').onclick=menu;$('#s').onclick=()=>start(n)}
 </script></body></html>
