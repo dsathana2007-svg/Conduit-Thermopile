@@ -31,4 +31,6 @@ const $=s=>document.querySelector(s),app=$('#app'),R=n=>Math.random()*n|0,mix=a=
 let S={name:'',done:{},best:{},board:{},mute:false},G=null,AC;
 try{Object.assign(S,JSON.parse(localStorage.ct||'{}'))}catch(e){}
 const save=()=>{try{localStorage.ct=JSON.stringify(S)}catch(e){}};
+function beep(f){if(S.mute)return;try{AC=AC||new AudioContext();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=f;g.gain.value=.08;o.connect(g).connect(AC.destination);o.start();o.stop(AC.currentTime+.1)}catch(e){}}
+function good(p=100){G.hit++;G.score+=p;beep(720)}function bad(){G.miss++;G.score=Math.max(0,G.score-25);beep(180)}
 </script></body></html>
