@@ -26,4 +26,9 @@ input[type=range]{width:100%;padding:0;accent-color:var(--cold)}
 @keyframes p{to{filter:brightness(1.7)}}@keyframes w{to{background-position:80px}}@keyframes s{to{rotate:360deg}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style></head><body><main id="app"></main>
-</body></html>
+<script>
+const $=s=>document.querySelector(s),app=$('#app'),R=n=>Math.random()*n|0,mix=a=>a.map(v=>[Math.random(),v]).sort((x,y)=>x[0]-y[0]).map(x=>x[1]);
+let S={name:'',done:{},best:{},board:{},mute:false},G=null,AC;
+try{Object.assign(S,JSON.parse(localStorage.ct||'{}'))}catch(e){}
+const save=()=>{try{localStorage.ct=JSON.stringify(S)}catch(e){}};
+</script></body></html>
